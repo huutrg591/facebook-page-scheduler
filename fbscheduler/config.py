@@ -30,7 +30,7 @@ class Page:
 @dataclass(frozen=True)
 class Settings:
     pages: dict
-    api_version: str = "v21.0"
+    api_version: str = "v27.0"
     utc_offset_hours: float = 7
     # Facebook chỉ nhận bài hẹn giờ trong một khoảng; chỉnh ở đây nếu quy định thay đổi.
     min_lead_minutes: int = 10

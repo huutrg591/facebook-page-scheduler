@@ -8,7 +8,7 @@ class SettingsTests(TempDirTestCase):
     def test_defaults_and_pages(self):
         settings = load_settings(self.write_settings())
 
-        self.assertEqual(settings.api_version, "v21.0")
+        self.assertEqual(settings.api_version, "v27.0")
         self.assertEqual(settings.pages["shop"].page_id, "111")
         self.assertEqual(settings.timezone.utcoffset(None).total_seconds(), 7 * 3600)
 

@@ -1,5 +1,5 @@
 {
-  "api_version": "v21.0",
+  "api_version": "v27.0",
   "utc_offset_hours": 7,
   "min_lead_minutes": 10,
   "max_lead_days": 30,

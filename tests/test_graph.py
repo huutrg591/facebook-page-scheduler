@@ -9,7 +9,7 @@ TOKEN = "SECRET-TOKEN-123"
 
 
 def client(session, sleeps=None):
-    return GraphClient(version="v21.0", session=session, sleep=(sleeps.append if sleeps is not None else lambda s: None))
+    return GraphClient(version="v27.0", session=session, sleep=(sleeps.append if sleeps is not None else lambda s: None))
 
 
 class PayloadTests(TempDirTestCase):
@@ -20,7 +20,7 @@ class PayloadTests(TempDirTestCase):
 
         call = session.calls[0]
         self.assertEqual(post_id, "111_999")
-        self.assertEqual(call["url"], "https://graph.facebook.com/v21.0/111/feed")
+        self.assertEqual(call["url"], "https://graph.facebook.com/v27.0/111/feed")
         self.assertEqual(call["data"]["published"], "false")
         self.assertEqual(call["data"]["scheduled_publish_time"], str(int(NOW.timestamp())))
         self.assertEqual(call["data"]["message"], "Xin chào")

@@ -17,7 +17,7 @@ class GraphError(RuntimeError):
 
 
 class GraphClient:
-    def __init__(self, version="v21.0", session=None, sleep=time.sleep, max_retries=3):
+    def __init__(self, version="v27.0", session=None, sleep=time.sleep, max_retries=3):
         self.version = version
         self.session = session or requests.Session()
         self.sleep = sleep

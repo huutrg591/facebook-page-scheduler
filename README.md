@@ -25,8 +25,10 @@ pip install -r requirements.txt
 
 ## Chuẩn bị
 
-1. Tạo ứng dụng trên Meta for Developers, lấy **Page access token** có quyền đăng bài cho từng Fanpage
-   (thường là `pages_manage_posts` và `pages_read_engagement`).
+1. Tạo ứng dụng trên Meta for Developers, thêm hai quyền `pages_manage_posts` và `pages_read_engagement`
+   cho ứng dụng, rồi lấy **Page access token** có các quyền đó (kèm `pages_show_list`). Trong Graph API Explorer:
+   cấp quyền, bấm *Generate Access Token*, rồi ở mục *User or Page* chọn đúng Fanpage; ô *Access Token*
+   lúc đó là token của Fanpage.
 2. Sao chép `examples/pages.example.json` thành `pages.json`, điền `page_id` của từng Fanpage.
 3. Sao chép `.env.example` thành `.env`, điền token. Hai file này đã nằm trong `.gitignore`.
 4. Soạn danh sách bài đăng theo mẫu `examples/posts.example.csv`.
@@ -80,10 +82,16 @@ python -m unittest discover -s tests -t .
 Các test gọi API được thay bằng phiên giả lập: kiểm tra địa chỉ, nội dung gửi đi, thử lại, che token,
 sổ chống đăng trùng và mã thoát.
 
-## Lưu ý quan trọng
+## Đã chạy thực tế
 
-- **Chưa kiểm chứng với Fanpage thật.** Phần gọi Graph API viết theo tài liệu của Meta và được kiểm thử bằng
-  phiên giả lập, chưa chạy trên Fanpage thật. Hãy thử với một Fanpage riêng trước khi dùng thật; tham số hẹn giờ
-  cho ảnh và video có thể cần chỉnh theo phiên bản API hiện hành (`api_version` trong `pages.json`).
+Ngày 19/12/2026, công cụ được chạy thật bằng token của một Fanpage và hẹn giờ thành công một bài chữ. Kết quả được xác nhận
+bằng cách đọc lại danh sách bài hẹn giờ của Fanpage qua Graph API: bài có mã `<page_id>_<post_id>`, giờ hẹn
+đúng và trạng thái chưa đăng. Chạy lại lần hai, công cụ bỏ qua bài này nhờ sổ `.fb_ledger.json`.
+
+Chưa thử với bài kèm ảnh hoặc video trên Fanpage thật; phần này mới được kiểm thử bằng phiên giả lập.
+
+## Lưu ý
+
 - Token cấp quyền đăng bài thay cho Fanpage: giữ bí mật, không đưa lên GitHub.
+- Token lấy từ Graph API Explorer chỉ sống khoảng 1 giờ; dùng lâu dài cần token dài hạn.
 - Chỉ dùng cho Fanpage do bạn quản lý, theo điều khoản của Meta.
