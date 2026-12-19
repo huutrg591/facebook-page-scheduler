@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+
+# token và dữ liệu chạy thật
+.env
+pages.json
+posts.csv
+.fb_ledger.json
+.fb_ledger.json.tmp
