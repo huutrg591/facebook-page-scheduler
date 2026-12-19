@@ -1,0 +1,10 @@
+{
+  "api_version": "v21.0",
+  "utc_offset_hours": 7,
+  "min_lead_minutes": 10,
+  "max_lead_days": 30,
+  "pages": {
+    "shop": { "page_id": "<ID của Fanpage>", "token_env": "FB_TOKEN_SHOP" },
+    "blog": { "page_id": "<ID của Fanpage>", "token_env": "FB_TOKEN_BLOG" }
+  }
+}
